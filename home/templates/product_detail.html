@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Header -->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Product Detail</h1>
+            <p class="lead fw-normal text-white-50 mb-0">View product details</p>
+        </div>
+    </div>
+</header>
+
+<!-- Product Detail Section -->
+<section class="py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <!-- Product Image -->
+                <img src="{{ product.image.url }}" alt="{{ product.product_name }}"
+                    class="img-fluid rounded shadow-sm" />
+            </div>
+            <div class="col-lg-6">
+                <!-- Product Info -->
+                <h2>{{ product.product_name }}</h2>
+                <p>{{ product.description }}</p>
+                {% if product.is_on_sale %}
+                <p>
+                    <strong>Sale Price:</strong> NPR {{ product.sale_price }}
+                    <br />
+                    <strike>Original Price: NPR {{ product.price }}</strike>
+                </p>
+                {% else %}
+                <p><strong>Price:</strong> NPR {{ product.price }}</p>
+                <br />ID: {{ product.id }}
+                {% endif %}
+                <p><strong>Author:</strong> {{ product.Author_name }}</p>
+                <br />
+                <div class ="mb-3">
+                    <label for="quantity" class="form-label"><strong>Quantity:</strong></label>
+                <select class="form-select" aria-label="Default select example">
+                    
+                    <option selected>Select Quantity</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+                <br />
+
+                <!-- Add to Cart Button -->
+                <button id="add-cart" data-val="{{ product.id }}" class="btn btn-primary btn-lg">Add to Cart</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">Home</a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).on('click', '#add-cart', function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_add' product.id %}",
+            data: {
+                product_quantity: 1,
+                csrfmiddlewaretoken: '{{ csrf_token }}'
+            },
+            success: function (response) {
+                console.log(response);
+
+                // Update cart count if exists
+                if (document.getElementById("cart_count")) {
+                    document.getElementById("cart_count").innerText = response.cart_qty;
+                }
+
+                alert("Added to cart successfully!");
+            },
+            error: function (xhr) {
+                console.error(xhr.responseText);
+                alert("Error adding to cart");
+            }
+        });
+    });
+</script>
+
+
+{% endblock content %}

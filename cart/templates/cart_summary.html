@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<!-- Header-->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Shopping Cart</h1>
+            <p class="lead fw-normal text-white-50 mb-0">View your cart .....</p>
+        </div>
+    </div>
+</header>
+<!-- Cart Summary Section -->
+<div class="container px-4 px-lg-5 my-5">
+    {% if cart_items %}
+    {% for item in cart_items %}
+    <!-- Product Detail Section -->
+    <section class="py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <!-- Product Image -->
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.product_name }}" class="img-fluid rounded shadow-sm" />
+                </div>
+                <div class="col-lg-6">
+                    <!-- Product Info -->
+                    <h2>{{ item.product.product_name }}</h2>
+                    <p>{{ item.product.description }}</p>
+                    {% if item.product.is_on_sale %}
+                    <p>
+                        <strong>Sale Price:</strong> NPR {{ item.product.sale_price }}
+                        <br />
+                        <strike>Original Price: NPR {{ item.product.price }}</strike>
+                    </p>
+                    {% else %}
+                    <p><strong>Price:</strong> NPR {{ item.product.price }}</p>
+                    <br />ID: {{ item.product.id }}
+                    {% endif %}
+                    <p><strong>Author:</strong> {{ item.product.Author_name }}</p>
+
+
+                    <!-- Add to Cart Button -->
+                    <p><strong>Quantity in Cart:</strong> {{ item.quantity }}</p>
+                    <a href="{% url 'home' %}" class="btn btn-secondary">Home</a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% endfor %}    
+    {% else %}
+            Your cart is empty. <a href="{% url 'home' %}">Continue shopping</a>.
+    {% endif %}
+</div>
+{% endblock %}
